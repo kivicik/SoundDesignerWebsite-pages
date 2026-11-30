@@ -2618,18 +2618,35 @@ html {
     min-width: 0;
 }
 
+.work-label-meta {
+    margin-left: 8px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.32);
+}
+
 .work-music .comp-container {
     display: flex;
     flex-direction: column;
     flex: 1 1 auto;
     min-height: 0;
+    padding: 16px 20px 0;
+}
+
+.work-music .comp-play-btn {
+    width: 34px;
+    height: 34px;
+}
+
+.work-music .comp-player-title {
+    font-size: 15px;
 }
 
 /* Controls: title + time on one line, waveform full width below */
 .work-music .comp-controls-row {
     flex-wrap: wrap;
-    row-gap: 12px;
-    padding-bottom: 16px;
+    row-gap: 10px;
+    padding-bottom: 14px;
 }
 
 .work-music .comp-controls-left {
@@ -2649,11 +2666,15 @@ html {
 .work-music .comp-waveform-wrap {
     order: 3;
     flex: 1 0 100%;
-    height: 48px;
+    height: 36px;
 }
 
-/* Track list scrolls inside the card */
+/* Track list scrolls inside the card. The bottom edge fades out while
+   there is more to scroll, so the cut-off rows read as "keeps going". */
 .work-music .comp-tracklist {
+    margin: 0 -20px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 80px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 80px), transparent);
     flex: 1 1 auto;
     min-height: 0;
     max-height: 360px;
@@ -2661,6 +2682,11 @@ html {
     overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: rgba(255,255,255,0.22) transparent;
+}
+
+.work-music .comp-tracklist.is-at-end {
+    -webkit-mask-image: none;
+    mask-image: none;
 }
 
 .work-music .comp-tracklist::-webkit-scrollbar {
