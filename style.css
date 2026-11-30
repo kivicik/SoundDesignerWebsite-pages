@@ -428,7 +428,7 @@ header.home-about-section .home-about-selfie {
     display: block;
     margin: 0 auto;
     object-fit: cover;
-    object-position: center bottom;
+    object-position: center top;
 }
 
 header.home-about-section .home-about-copy {
