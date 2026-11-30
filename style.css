@@ -401,28 +401,24 @@ header.home-about-section .home-about-row {
     align-items: center;
 }
 
-header.home-about-section .home-about-header {
-    margin-bottom: 32px;
-}
-
 header.home-about-section .home-about-title {
-    margin: 0;
+    margin: 0 0 24px;
     font-size: 40px;
     letter-spacing: 1.2px;
     text-transform: uppercase;
     font-weight: 700;
     color: #fff;
-    text-align: center;
+    text-align: left;
 }
 
 header.home-about-section .home-about-photo {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
 }
 
 header.home-about-section .home-about-selfie {
     width: 100%;
-    max-width: 360px;
+    max-width: 330px;
     height: auto;
     display: block;
     margin: 0 auto;
@@ -430,6 +426,7 @@ header.home-about-section .home-about-selfie {
 
 header.home-about-section .home-about-copy {
     text-align: left;
+    padding-left: 40px;
 }
 
 header.home-about-section .home-about-description {
@@ -458,12 +455,8 @@ header.home-about-section p {
         padding-bottom: 60px;
     }
 
-    header.home-about-section .home-about-header {
-        margin-bottom: 20px;
-    }
-
     header.home-about-section .home-about-title {
-        margin: 0;
+        margin: 0 0 16px;
         font-size: 30px;
         text-align: center;
     }
@@ -475,6 +468,7 @@ header.home-about-section p {
 
     header.home-about-section .home-about-photo {
         margin: 0 auto 24px;
+        justify-content: center;
     }
 
     header.home-about-section .home-about-copy {
