@@ -398,7 +398,7 @@ header.home-about-section {
 
 header.home-about-section .home-about-row {
     display: flex;
-    align-items: center;
+    align-items: stretch;
 }
 
 header.home-about-section .home-about-title {
@@ -412,16 +412,21 @@ header.home-about-section .home-about-title {
 }
 
 header.home-about-section .home-about-photo {
-    display: flex;
-    justify-content: flex-end;
+    position: relative;
 }
 
+/* Desktop: photo spans exactly from the heading to the last line of text */
 header.home-about-section .home-about-selfie {
-    width: 100%;
-    max-width: 330px;
-    height: auto;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 15px;
+    width: calc(100% - 30px);
+    max-width: 380px;
+    height: 100%;
     display: block;
-    margin: 0 auto;
+    object-fit: cover;
+    object-position: center bottom;
 }
 
 header.home-about-section .home-about-copy {
@@ -479,7 +484,14 @@ header.home-about-section p {
 
     header.home-about-section .home-about-photo {
         margin: 0 auto 24px;
-        justify-content: center;
+    }
+
+    header.home-about-section .home-about-selfie {
+        position: static;
+        width: 100%;
+        max-width: 330px;
+        height: auto;
+        margin: 0 auto;
     }
 
     header.home-about-section .home-about-copy {
