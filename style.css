@@ -436,6 +436,17 @@ header.home-about-section .home-about-description {
     color: var(--clr-text-muted-dark);
 }
 
+header.home-about-section .home-about-link {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+header.home-about-section .home-about-link:hover,
+header.home-about-section .home-about-link:focus {
+    color: #ddd;
+}
+
 header.home-about-section .home-about-description:last-child {
     margin-bottom: 0;
 }
