@@ -415,15 +415,15 @@ header.home-about-section .home-about-photo {
     position: relative;
 }
 
-/* Desktop: photo spans from "Hi, I'm Kıvanç" (68px = heading + its margin) to the last line of text */
+/* Desktop: photo spans from the ABOUT heading to the last line of text */
 header.home-about-section .home-about-selfie {
     position: absolute;
-    top: 68px;
+    top: 0;
     bottom: 0;
     right: 15px;
     width: calc(100% - 30px);
     max-width: 320px;
-    height: calc(100% - 68px);
+    height: 100%;
     display: block;
     object-fit: cover;
     object-position: center bottom;
