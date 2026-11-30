@@ -80,12 +80,12 @@
 
 
     <!-- Custom CSS & Bootstrap Core CSS - Uses Bootswatch Flatly Theme: http://bootswatch.com/flatly/ -->
-    <link rel="stylesheet" href="/style.css?v=20261130b" onerror="this.onerror=null;this.href='style.css';">
+    <link rel="stylesheet" href="/style.css?v=20261130c" onerror="this.onerror=null;this.href='style.css';">
 
     
 
     <!-- Custom Fonts -->
-    <link rel="stylesheet" href="/css/font-awesome/css/font-awesome.min.css?v=20261130b" onerror="this.onerror=null;this.href='css/font-awesome/css/font-awesome.min.css';">
+    <link rel="stylesheet" href="/css/font-awesome/css/font-awesome.min.css?v=20261130c" onerror="this.onerror=null;this.href='css/font-awesome/css/font-awesome.min.css';">
     <script>
         (function () {
             if (window.location.protocol !== 'file:') return;
@@ -146,13 +146,10 @@
                         <a class="page-scroll" href="#home">About</a>
                     </li>
                     <li>
-                        <a class="page-scroll" href="#about">Showreel</a>
-                    </li>
-                    <li>
                         <a class="page-scroll" href="#portfolio">Portfolio</a>
                     </li>
                     <li>
-                        <a class="page-scroll" href="#composition-portfolio">Music</a>
+                        <a class="page-scroll" href="#games">Games</a>
                     </li>
                     <li>
                         <a class="page-scroll" href="#contact">Contact</a>
@@ -201,33 +198,471 @@
 
 
 
-    <!-- About Section -->
-    <section id="about">
+    <!-- Portfolio Section: showreel + music side by side -->
+    <section id="portfolio">
         <div class="container">
             <div class="row">
                 <div class="col-lg-12 text-center">
-                    <h2 class="section-heading">SOUND DESIGN SHOWREEL</h2>
-                    <!-- <h3 class="section-subheading text-muted">Selected pieces from previous works.</h3> -->
+                    <h2 class="section-heading">Portfolio</h2>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-lg-12">
+            <div class="work-grid">
+                <div class="work-reel">
+                    <h3 class="work-label">Sound Design Showreel</h3>
                     <div class="embed-responsive embed-responsive-16by9 showreel-embed">
                         <video class="embed-responsive-item" controls preload="metadata">
                             <source src="/portfolio/Showreel2025-2026.mp4" type="video/mp4">
                         </video>
                     </div>
                 </div>
+                <!-- Music player: rendered inside the Portfolio section, next to the showreel -->
+<div id="composition-portfolio" class="work-music">
+                <h3 class="work-label">Music</h3>
+
+                <!-- Unified player + tracklist card -->
+                <div class="comp-container">
+
+                    <!-- Controls row with inline waveform -->
+                    <div class="comp-controls-row">
+                        <div class="comp-controls-left">
+                            <button class="comp-play-btn" id="compPlayBtn" aria-label="Play or pause">
+                                <svg class="comp-icon-play" viewBox="0 0 20 20"><polygon points="4,2 16,10 4,18"/></svg>
+                                <svg class="comp-icon-pause" viewBox="0 0 20 20" style="display:none"><rect x="3" y="2" width="5" height="16"/><rect x="12" y="2" width="5" height="16"/></svg>
+                            </button>
+                            <div class="comp-player-text">
+                                <div class="comp-player-title" id="compPlayerTitle">—</div>
+                                <div class="comp-player-meta" id="compPlayerMeta"></div>
+                            </div>
+                        </div>
+                        <div class="comp-waveform-wrap">
+                            <canvas class="comp-waveform-canvas" id="compWaveformCanvas"></canvas>
+                        </div>
+                        <span class="comp-time-dur" id="compTimeTotal">0:00 / —:——</span>
+                    </div>
+
+                    <!-- Track list — chronological -->
+                    <div class="comp-tracklist">
+                        <ul class="comp-tracks comp-tracks-flat">
+                            <li class="comp-track" data-src="/audio/Pawtion%20Panic%20-%20Main%20Theme.mp3" data-album="Pawtion Panic" data-year="2024">
+                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
+                                <span class="comp-track-name">Main Theme</span>
+                                <span class="comp-track-project">Pawtion Panic</span>
+                                <span class="comp-track-year">2024</span>
+                                <span class="comp-track-dur">—:——</span>
+                            </li>
+                            <li class="comp-track" data-src="/audio/Dream%20Design%20-%20Menu%20Theme.mp3" data-album="Dream Design" data-year="2024">
+                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
+                                <span class="comp-track-name">Menu Theme</span>
+                                <span class="comp-track-project">Dream Design</span>
+                                <span class="comp-track-year">2024</span>
+                                <span class="comp-track-dur">—:——</span>
+                            </li>
+                            <li class="comp-track" data-src="/audio/Dream%20Design%20-%20Gameplay%20Theme.mp3" data-album="Dream Design" data-year="2024">
+                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
+                                <span class="comp-track-name">Gameplay Theme</span>
+                                <span class="comp-track-project">Dream Design</span>
+                                <span class="comp-track-year">2024</span>
+                                <span class="comp-track-dur">—:——</span>
+                            </li>
+                            <li class="comp-track" data-src="/audio/Mixdown.ogg" data-album="GlassJump" data-year="2026">
+                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
+                                <span class="comp-track-name">Gameplay</span>
+                                <span class="comp-track-project">GlassJump</span>
+                                <span class="comp-track-year">2026</span>
+                                <span class="comp-track-dur">—:——</span>
+                            </li>
+                            <li class="comp-track" data-src="/audio/Reincarnation%20-%20Tavern%20Music%20by%20Kivanc%20Nadir.mp3" data-album="Reincarnation" data-year="2022">
+                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
+                                <span class="comp-track-name">Tavern Theme</span>
+                                <span class="comp-track-project">Reincarnation</span>
+                                <span class="comp-track-year">2022</span>
+                                <span class="comp-track-dur">—:——</span>
+                            </li>
+                            <li class="comp-track" data-src="/audio/Photocula%20-%20Main%20Theme.mp3" data-album="Photocula" data-year="2022">
+                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
+                                <span class="comp-track-name">Main Theme</span>
+                                <span class="comp-track-project">Photocula</span>
+                                <span class="comp-track-year">2022</span>
+                                <span class="comp-track-dur">—:——</span>
+                            </li>
+                            <li class="comp-track" data-src="/audio/Photocula%20-%20Menu%20Theme.mp3" data-album="Photocula" data-year="2022">
+                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
+                                <span class="comp-track-name">Menu Theme</span>
+                                <span class="comp-track-project">Photocula</span>
+                                <span class="comp-track-year">2022</span>
+                                <span class="comp-track-dur">—:——</span>
+                            </li>
+                            <li class="comp-track" data-src="/audio/Roll%20The%20Pattern_OST.mp3" data-album="Roll The Pattern" data-year="2022">
+                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
+                                <span class="comp-track-name">Main Theme</span>
+                                <span class="comp-track-project">Roll The Pattern</span>
+                                <span class="comp-track-year">2022</span>
+                                <span class="comp-track-dur">—:——</span>
+                            </li>
+                            <li class="comp-track" data-src="/audio/Epic%20Soundtrack%20by%20Kivanc%20Nadir.mp3" data-album="Personal / Practice" data-year="2021">
+                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
+                                <span class="comp-track-name">Epic Theme</span>
+                                <span class="comp-track-project">Personal / Practice</span>
+                                <span class="comp-track-year">2021</span>
+                                <span class="comp-track-dur">—:——</span>
+                            </li>
+                            <li class="comp-track" data-src="/audio/Chiptune%20Dance%20Music%20-%20Kivanc%20Nadir.mp3" data-album="Personal / Practice" data-year="2021">
+                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
+                                <span class="comp-track-name">Chiptune Dance</span>
+                                <span class="comp-track-project">Personal / Practice</span>
+                                <span class="comp-track-year">2021</span>
+                                <span class="comp-track-dur">—:——</span>
+                            </li>
+                            <li class="comp-track" data-src="/audio/3.%20Path%20B%20%28Dungeon%20Music%29.mp3" data-album="Personal / Practice" data-year="2020">
+                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
+                                <span class="comp-track-name">Dungeon Theme</span>
+                                <span class="comp-track-project">Personal / Practice</span>
+                                <span class="comp-track-year">2020</span>
+                                <span class="comp-track-dur">—:——</span>
+                            </li>
+                            <li class="comp-track" data-src="/audio/2.%20Path%20A%20-%20Village%20%28Idle%20Game%20Music%29.mp3" data-album="Personal / Practice" data-year="2020">
+                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
+                                <span class="comp-track-name">Village Theme</span>
+                                <span class="comp-track-project">Personal / Practice</span>
+                                <span class="comp-track-year">2020</span>
+                                <span class="comp-track-dur">—:——</span>
+                            </li>
+                            <li class="comp-track" data-src="/audio/DodgeTheCreep_GameMusic%20by%20Kivanc%20Nadir.mp3" data-album="Personal / Practice" data-year="2019">
+                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
+                                <span class="comp-track-name">Dodge The Creeps</span>
+                                <span class="comp-track-project">Personal / Practice</span>
+                                <span class="comp-track-year">2019</span>
+                                <span class="comp-track-dur">—:——</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+    <script>
+    (function () {
+        var tracklistEl = document.querySelector('#composition-portfolio .comp-tracks-flat');
+        var allTracks = Array.from(tracklistEl.querySelectorAll('.comp-track'));
+        allTracks.sort(function (a, b) {
+            return parseInt(b.dataset.year, 10) - parseInt(a.dataset.year, 10);
+        });
+        allTracks.forEach(function (t) { tracklistEl.appendChild(t); });
+        var playBtn   = document.getElementById('compPlayBtn');
+        var iconPlay  = playBtn.querySelector('.comp-icon-play');
+        var iconPause = playBtn.querySelector('.comp-icon-pause');
+        var timeTotal = document.getElementById('compTimeTotal');
+        var titleEl   = document.getElementById('compPlayerTitle');
+        var metaEl    = document.getElementById('compPlayerMeta');
+        var canvas    = document.getElementById('compWaveformCanvas');
+        var ctx2d     = canvas ? canvas.getContext('2d') : null;
+        var active        = null;
+        var audioLoaded   = false;
+        var hoverFrac     = null;
+        var audioCtx      = null;
+        var waveCache     = {};   // src → Float32Array peaks
+        var bufferCache   = {};   // src → AudioBuffer (full decoded PCM)
+        var bufferWaiters = {};   // src → [callback, ...] while fetch+decode is in flight
+        var currentSource    = null;  // AudioBufferSourceNode currently playing
+        var playStartCtxTime = 0;     // audioCtx.currentTime when doPlay() was called
+        var playStartOffset  = 0;     // track position (seconds) when doPlay() was called
+        var isPlaying        = false;
+        var currentDuration  = 0;
+
+        /* ---- helpers ---- */
+        function fmt(s) {
+            if (!isFinite(s) || isNaN(s)) return '0:00';
+            var m = Math.floor(s / 60), sec = Math.floor(s % 60);
+            return m + ':' + (sec < 10 ? '0' : '') + sec;
+        }
+
+        function getAudioCtx() {
+            if (!audioCtx) {
+                try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+            }
+            return audioCtx;
+        }
+
+        function getElapsed() {
+            if (!isPlaying || !audioCtx) return playStartOffset;
+            return playStartOffset + (audioCtx.currentTime - playStartCtxTime);
+        }
+
+        /* ---- waveform ---- */
+        function drawPeaks(peaks, progress) {
+            if (!ctx2d || !canvas) return;
+            var dpr = window.devicePixelRatio || 1;
+            var W   = canvas.width;
+            var H   = canvas.height;
+            ctx2d.clearRect(0, 0, W, H);
+            var amp      = H / 2;
+            var numBars  = peaks.length;
+            var barW     = W / numBars;
+            var splitBar = progress != null ? Math.round(progress * numBars) : 0;
+            var hoverBar = (hoverFrac != null && hoverFrac * numBars > splitBar)
+                           ? Math.round(hoverFrac * numBars) : -1;
+            for (var i = 0; i < numBars; i++) {
+                var h = Math.max(dpr, peaks[i] * amp * 2);
+                var color;
+                if (i < splitBar)        color = '#808080';
+                else if (i <= hoverBar)  color = '#555555';
+                else                     color = '#333333';
+                var xL = Math.round(i * barW);
+                var xR = Math.round((i + 1) * barW);
+                ctx2d.fillStyle = color;
+                ctx2d.fillRect(xL, Math.round(amp - h / 2), Math.max(1, xR - xL), Math.round(h));
+            }
+        }
+
+        function clearCanvas() {
+            if (ctx2d && canvas) ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function buildPeaks(channelData, numBars) {
+            var len   = channelData.length;
+            var step  = Math.ceil(len / numBars);
+            var peaks = new Float32Array(numBars);
+            for (var i = 0; i < numBars; i++) {
+                var max = 0, start = i * step, end = Math.min(start + step, len);
+                for (var j = start; j < end; j++) {
+                    var v = Math.abs(channelData[j]);
+                    if (v > max) max = v;
+                }
+                peaks[i] = max;
+            }
+            var sorted  = peaks.slice().sort();
+            var refPeak = sorted[Math.floor(sorted.length * 0.95)] || sorted[sorted.length - 1];
+            if (refPeak > 0) {
+                for (var i = 0; i < numBars; i++) peaks[i] = Math.min(1, Math.sqrt(peaks[i] / refPeak));
+            }
+            return peaks;
+        }
+
+        function buildWavePeaks(src, decoded) {
+            var numBars = canvas ? canvas.width : 0;
+            if (!numBars) return;
+            var ch0    = decoded.getChannelData(0);
+            var ch1    = decoded.numberOfChannels > 1 ? decoded.getChannelData(1) : null;
+            var merged = ch1 ? new Float32Array(ch0.length) : ch0;
+            if (ch1) {
+                for (var i = 0; i < ch0.length; i++) merged[i] = Math.max(Math.abs(ch0[i]), Math.abs(ch1[i]));
+            }
+            waveCache[src] = buildPeaks(merged, numBars);
+            if (active && active.dataset.src === src && currentDuration > 0) {
+                drawPeaks(waveCache[src], getElapsed() / currentDuration);
+            }
+        }
+
+        // Fetch, decode to AudioBuffer, cache. Calls cb(buf) when ready; queues if in flight.
+        function ensureBuffer(src, cb) {
+            if (bufferCache[src]) { cb(bufferCache[src]); return; }
+            if (bufferWaiters[src]) { bufferWaiters[src].push(cb); return; }
+            bufferWaiters[src] = [cb];
+            var ac = getAudioCtx();
+            if (!ac) { delete bufferWaiters[src]; return; }
+            fetch(src)
+                .then(function (r) { return r.arrayBuffer(); })
+                .then(function (buf) { return ac.decodeAudioData(buf); })
+                .then(function (decoded) {
+                    bufferCache[src] = decoded;
+                    if (!waveCache[src]) buildWavePeaks(src, decoded);
+                    var w = bufferWaiters[src]; delete bufferWaiters[src];
+                    w.forEach(function (fn) { fn(decoded); });
+                })
+                .catch(function () { delete bufferWaiters[src]; });
+        }
+
+        function syncCanvasSize() {
+            if (!canvas) return;
+            var dpr = window.devicePixelRatio || 1;
+            var w = canvas.offsetWidth, h = canvas.offsetHeight;
+            if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+                canvas.width  = Math.round(w * dpr);
+                canvas.height = Math.round(h * dpr);
+                if (active && bufferCache[active.dataset.src]) {
+                    delete waveCache[active.dataset.src];
+                    buildWavePeaks(active.dataset.src, bufferCache[active.dataset.src]);
+                }
+            }
+        }
+
+        /* ---- track list durations ---- */
+        allTracks.forEach(function (t) {
+            var tmp = new Audio();
+            tmp.preload = 'metadata';
+            tmp.addEventListener('loadedmetadata', function () {
+                t.querySelector('.comp-track-dur').textContent = fmt(tmp.duration);
+            });
+            tmp.src = t.dataset.src;
+        });
+
+        /* ---- playback (Web Audio API) ---- */
+        function syncBtn() {
+            if (playBtn.classList.contains('is-buffering')) return;
+            iconPlay.style.display  = isPlaying ? 'none' : '';
+            iconPause.style.display = isPlaying ? ''     : 'none';
+        }
+
+        function setBuffering(on) {
+            playBtn.classList.toggle('is-buffering', on);
+            iconPlay.style.display  = on ? 'none' : (isPlaying ? 'none' : '');
+            iconPause.style.display = on ? 'none' : (isPlaying ? ''     : 'none');
+        }
+
+        function stopSource() {
+            if (currentSource) {
+                currentSource.onended = null;
+                try { currentSource.stop(); } catch (e) {}
+                currentSource = null;
+            }
+        }
+
+        function doPlay(offset) {
+            var ac  = getAudioCtx();
+            var buf = active && bufferCache[active.dataset.src];
+            if (!buf || !ac) return;
+            stopSource();
+            var node = ac.createBufferSource();
+            node.buffer = buf;
+            node.connect(ac.destination);
+            node.onended = function () {
+                if (currentSource === node) {
+                    isPlaying = false; currentSource = null;
+                    syncBtn();
+                    var i = allTracks.indexOf(active);
+                    if (i >= 0 && i < allTracks.length - 1) load(allTracks[i + 1]);
+                }
+            };
+            if (ac.state === 'suspended') ac.resume().catch(function () {});
+            playStartOffset  = Math.max(0, Math.min(offset, buf.duration - 0.001));
+            playStartCtxTime = ac.currentTime;
+            node.start(0, playStartOffset);
+            currentSource = node;
+            isPlaying     = true;
+            setBuffering(false);
+            syncBtn();
+        }
+
+        function doPause() {
+            if (!isPlaying) return;
+            playStartOffset = getElapsed();
+            stopSource();
+            isPlaying = false;
+            syncBtn();
+        }
+
+        function load(trackEl) {
+            stopSource();
+            isPlaying = false;
+            if (active) active.classList.remove('is-playing');
+            active = trackEl;
+            audioLoaded = true;
+            active.classList.add('is-playing');
+            titleEl.textContent   = trackEl.querySelector('.comp-track-name').textContent;
+            metaEl.textContent    = trackEl.dataset.album || '';
+            playStartOffset = 0; currentDuration = 0;
+            timeTotal.textContent = '0:00 / —:——';
+            syncCanvasSize(); clearCanvas(); setBuffering(true);
+            var src = trackEl.dataset.src;
+            ensureBuffer(src, function (buf) {
+                if (!active || active.dataset.src !== src) return;
+                currentDuration = buf.duration;
+                timeTotal.textContent = '0:00 / ' + fmt(buf.duration);
+                doPlay(0);
+            });
+        }
+
+        allTracks.forEach(function (t) {
+            t.addEventListener('click', function () {
+                if (active === t) {
+                    isPlaying ? doPause() : doPlay(playStartOffset);
+                } else {
+                    load(t);
+                }
+            });
+        });
+
+        playBtn.addEventListener('click', function () {
+            if (!audioLoaded)   { load(active || allTracks[0]); }
+            else if (isPlaying) { doPause(); }
+            else                { doPlay(playStartOffset); }
+        });
+
+        /* ---- animation loop: timecode + waveform ---- */
+        (function tick() {
+            if (active && currentDuration > 0) {
+                var elapsed = Math.min(getElapsed(), currentDuration);
+                timeTotal.textContent = fmt(elapsed) + ' / ' + fmt(currentDuration);
+                if (waveCache[active.dataset.src]) {
+                    drawPeaks(waveCache[active.dataset.src], elapsed / currentDuration);
+                }
+            }
+            requestAnimationFrame(tick);
+        })();
+
+        /* ---- waveform seek + hover ---- */
+        if (canvas) {
+            canvas.style.cursor = 'pointer';
+            canvas.addEventListener('click', function (e) {
+                if (!active || !currentDuration) return;
+                var rect = canvas.getBoundingClientRect();
+                var frac = (e.clientX - rect.left) / rect.width;
+                var target = frac * currentDuration;
+                if (waveCache[active.dataset.src]) drawPeaks(waveCache[active.dataset.src], frac);
+                if (isPlaying) { doPlay(target); }
+                else           { playStartOffset = target; }
+            });
+            canvas.addEventListener('mousemove', function (e) {
+                var rect = canvas.getBoundingClientRect();
+                hoverFrac = (e.clientX - rect.left) / rect.width;
+                if (active && waveCache[active.dataset.src] && currentDuration > 0) {
+                    drawPeaks(waveCache[active.dataset.src], getElapsed() / currentDuration);
+                }
+            });
+            canvas.addEventListener('mouseleave', function () {
+                hoverFrac = null;
+                if (active && waveCache[active.dataset.src] && currentDuration > 0) {
+                    drawPeaks(waveCache[active.dataset.src], getElapsed() / currentDuration);
+                }
+            });
+        }
+
+        /* ---- pre-select first track, pre-decode waveform ---- */
+        (function () {
+            var t = allTracks[0];
+            active = t;
+            t.classList.add('is-playing');
+            titleEl.textContent = t.querySelector('.comp-track-name').textContent;
+            metaEl.textContent  = t.dataset.album || '';
+            var tmpDur = new Audio();
+            tmpDur.preload = 'metadata';
+            tmpDur.addEventListener('loadedmetadata', function () {
+                if (!audioLoaded) timeTotal.textContent = '0:00 / ' + fmt(tmpDur.duration);
+            });
+            tmpDur.src = t.dataset.src;
+            syncCanvasSize();
+            ensureBuffer(t.dataset.src, function () {});
+        })();
+
+        /* ---- canvas resize ---- */
+        window.addEventListener('resize', syncCanvasSize);
+        if (document.readyState === 'complete') {
+            syncCanvasSize();
+        } else {
+            window.addEventListener('load', syncCanvasSize);
+        }
+    })();
+    </script>
+</div>
+
             </div>
         </div>
     </section>
 
     <!-- Portfolio Grid Section -->
-    <section id="portfolio">
+    <section id="games">
         <div class="container">
             <div class="row portfolio-grid">
-                <div class="col-lg-12 text-center">
-                    <h2 class="section-heading">Portfolio</h2>
+                <div class="col-xs-12 text-center">
+                    <h2 class="section-heading">Games</h2>
                     <!-- <h3 class="section-subheading text-muted">Pieces selected from previous works.</h3> -->
                 </div>
             </div>
@@ -659,454 +1094,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Composition Portfolio Section -->
-<section id="composition-portfolio">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12 text-center">
-                <h2 class="section-heading">Music</h2>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-lg-10 col-lg-offset-1">
-
-                <!-- Unified player + tracklist card -->
-                <div class="comp-container">
-
-                    <!-- Controls row with inline waveform -->
-                    <div class="comp-controls-row">
-                        <div class="comp-controls-left">
-                            <button class="comp-play-btn" id="compPlayBtn" aria-label="Play or pause">
-                                <svg class="comp-icon-play" viewBox="0 0 20 20"><polygon points="4,2 16,10 4,18"/></svg>
-                                <svg class="comp-icon-pause" viewBox="0 0 20 20" style="display:none"><rect x="3" y="2" width="5" height="16"/><rect x="12" y="2" width="5" height="16"/></svg>
-                            </button>
-                            <div class="comp-player-text">
-                                <div class="comp-player-title" id="compPlayerTitle">—</div>
-                                <div class="comp-player-meta" id="compPlayerMeta"></div>
-                            </div>
-                        </div>
-                        <div class="comp-waveform-wrap">
-                            <canvas class="comp-waveform-canvas" id="compWaveformCanvas"></canvas>
-                        </div>
-                        <span class="comp-time-dur" id="compTimeTotal">0:00 / —:——</span>
-                    </div>
-
-                    <!-- Track list — chronological -->
-                    <div class="comp-tracklist">
-                        <ul class="comp-tracks comp-tracks-flat">
-                            <li class="comp-track" data-src="/audio/Pawtion%20Panic%20-%20Main%20Theme.mp3" data-album="Pawtion Panic" data-year="2024">
-                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
-                                <span class="comp-track-name">Main Theme</span>
-                                <span class="comp-track-project">Pawtion Panic</span>
-                                <span class="comp-track-year">2024</span>
-                                <span class="comp-track-dur">—:——</span>
-                            </li>
-                            <li class="comp-track" data-src="/audio/Dream%20Design%20-%20Menu%20Theme.mp3" data-album="Dream Design" data-year="2024">
-                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
-                                <span class="comp-track-name">Menu Theme</span>
-                                <span class="comp-track-project">Dream Design</span>
-                                <span class="comp-track-year">2024</span>
-                                <span class="comp-track-dur">—:——</span>
-                            </li>
-                            <li class="comp-track" data-src="/audio/Dream%20Design%20-%20Gameplay%20Theme.mp3" data-album="Dream Design" data-year="2024">
-                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
-                                <span class="comp-track-name">Gameplay Theme</span>
-                                <span class="comp-track-project">Dream Design</span>
-                                <span class="comp-track-year">2024</span>
-                                <span class="comp-track-dur">—:——</span>
-                            </li>
-                            <li class="comp-track" data-src="/audio/Mixdown.ogg" data-album="GlassJump" data-year="2026">
-                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
-                                <span class="comp-track-name">Gameplay</span>
-                                <span class="comp-track-project">GlassJump</span>
-                                <span class="comp-track-year">2026</span>
-                                <span class="comp-track-dur">—:——</span>
-                            </li>
-                            <li class="comp-track" data-src="/audio/Reincarnation%20-%20Tavern%20Music%20by%20Kivanc%20Nadir.mp3" data-album="Reincarnation" data-year="2022">
-                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
-                                <span class="comp-track-name">Tavern Theme</span>
-                                <span class="comp-track-project">Reincarnation</span>
-                                <span class="comp-track-year">2022</span>
-                                <span class="comp-track-dur">—:——</span>
-                            </li>
-                            <li class="comp-track" data-src="/audio/Photocula%20-%20Main%20Theme.mp3" data-album="Photocula" data-year="2022">
-                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
-                                <span class="comp-track-name">Main Theme</span>
-                                <span class="comp-track-project">Photocula</span>
-                                <span class="comp-track-year">2022</span>
-                                <span class="comp-track-dur">—:——</span>
-                            </li>
-                            <li class="comp-track" data-src="/audio/Photocula%20-%20Menu%20Theme.mp3" data-album="Photocula" data-year="2022">
-                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
-                                <span class="comp-track-name">Menu Theme</span>
-                                <span class="comp-track-project">Photocula</span>
-                                <span class="comp-track-year">2022</span>
-                                <span class="comp-track-dur">—:——</span>
-                            </li>
-                            <li class="comp-track" data-src="/audio/Roll%20The%20Pattern_OST.mp3" data-album="Roll The Pattern" data-year="2022">
-                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
-                                <span class="comp-track-name">Main Theme</span>
-                                <span class="comp-track-project">Roll The Pattern</span>
-                                <span class="comp-track-year">2022</span>
-                                <span class="comp-track-dur">—:——</span>
-                            </li>
-                            <li class="comp-track" data-src="/audio/Epic%20Soundtrack%20by%20Kivanc%20Nadir.mp3" data-album="Personal / Practice" data-year="2021">
-                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
-                                <span class="comp-track-name">Epic Theme</span>
-                                <span class="comp-track-project">Personal / Practice</span>
-                                <span class="comp-track-year">2021</span>
-                                <span class="comp-track-dur">—:——</span>
-                            </li>
-                            <li class="comp-track" data-src="/audio/Chiptune%20Dance%20Music%20-%20Kivanc%20Nadir.mp3" data-album="Personal / Practice" data-year="2021">
-                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
-                                <span class="comp-track-name">Chiptune Dance</span>
-                                <span class="comp-track-project">Personal / Practice</span>
-                                <span class="comp-track-year">2021</span>
-                                <span class="comp-track-dur">—:——</span>
-                            </li>
-                            <li class="comp-track" data-src="/audio/3.%20Path%20B%20%28Dungeon%20Music%29.mp3" data-album="Personal / Practice" data-year="2020">
-                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
-                                <span class="comp-track-name">Dungeon Theme</span>
-                                <span class="comp-track-project">Personal / Practice</span>
-                                <span class="comp-track-year">2020</span>
-                                <span class="comp-track-dur">—:——</span>
-                            </li>
-                            <li class="comp-track" data-src="/audio/2.%20Path%20A%20-%20Village%20%28Idle%20Game%20Music%29.mp3" data-album="Personal / Practice" data-year="2020">
-                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
-                                <span class="comp-track-name">Village Theme</span>
-                                <span class="comp-track-project">Personal / Practice</span>
-                                <span class="comp-track-year">2020</span>
-                                <span class="comp-track-dur">—:——</span>
-                            </li>
-                            <li class="comp-track" data-src="/audio/DodgeTheCreep_GameMusic%20by%20Kivanc%20Nadir.mp3" data-album="Personal / Practice" data-year="2019">
-                                <span class="comp-track-indicator" aria-hidden="true"><i class="fa fa-play"></i></span>
-                                <span class="comp-track-name">Dodge The Creeps</span>
-                                <span class="comp-track-project">Personal / Practice</span>
-                                <span class="comp-track-year">2019</span>
-                                <span class="comp-track-dur">—:——</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-    (function () {
-        var tracklistEl = document.querySelector('#composition-portfolio .comp-tracks-flat');
-        var allTracks = Array.from(tracklistEl.querySelectorAll('.comp-track'));
-        allTracks.sort(function (a, b) {
-            return parseInt(b.dataset.year, 10) - parseInt(a.dataset.year, 10);
-        });
-        allTracks.forEach(function (t) { tracklistEl.appendChild(t); });
-        var playBtn   = document.getElementById('compPlayBtn');
-        var iconPlay  = playBtn.querySelector('.comp-icon-play');
-        var iconPause = playBtn.querySelector('.comp-icon-pause');
-        var timeTotal = document.getElementById('compTimeTotal');
-        var titleEl   = document.getElementById('compPlayerTitle');
-        var metaEl    = document.getElementById('compPlayerMeta');
-        var canvas    = document.getElementById('compWaveformCanvas');
-        var ctx2d     = canvas ? canvas.getContext('2d') : null;
-        var active        = null;
-        var audioLoaded   = false;
-        var hoverFrac     = null;
-        var audioCtx      = null;
-        var waveCache     = {};   // src → Float32Array peaks
-        var bufferCache   = {};   // src → AudioBuffer (full decoded PCM)
-        var bufferWaiters = {};   // src → [callback, ...] while fetch+decode is in flight
-        var currentSource    = null;  // AudioBufferSourceNode currently playing
-        var playStartCtxTime = 0;     // audioCtx.currentTime when doPlay() was called
-        var playStartOffset  = 0;     // track position (seconds) when doPlay() was called
-        var isPlaying        = false;
-        var currentDuration  = 0;
-
-        /* ---- helpers ---- */
-        function fmt(s) {
-            if (!isFinite(s) || isNaN(s)) return '0:00';
-            var m = Math.floor(s / 60), sec = Math.floor(s % 60);
-            return m + ':' + (sec < 10 ? '0' : '') + sec;
-        }
-
-        function getAudioCtx() {
-            if (!audioCtx) {
-                try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
-            }
-            return audioCtx;
-        }
-
-        function getElapsed() {
-            if (!isPlaying || !audioCtx) return playStartOffset;
-            return playStartOffset + (audioCtx.currentTime - playStartCtxTime);
-        }
-
-        /* ---- waveform ---- */
-        function drawPeaks(peaks, progress) {
-            if (!ctx2d || !canvas) return;
-            var dpr = window.devicePixelRatio || 1;
-            var W   = canvas.width;
-            var H   = canvas.height;
-            ctx2d.clearRect(0, 0, W, H);
-            var amp      = H / 2;
-            var numBars  = peaks.length;
-            var barW     = W / numBars;
-            var splitBar = progress != null ? Math.round(progress * numBars) : 0;
-            var hoverBar = (hoverFrac != null && hoverFrac * numBars > splitBar)
-                           ? Math.round(hoverFrac * numBars) : -1;
-            for (var i = 0; i < numBars; i++) {
-                var h = Math.max(dpr, peaks[i] * amp * 2);
-                var color;
-                if (i < splitBar)        color = '#808080';
-                else if (i <= hoverBar)  color = '#555555';
-                else                     color = '#333333';
-                var xL = Math.round(i * barW);
-                var xR = Math.round((i + 1) * barW);
-                ctx2d.fillStyle = color;
-                ctx2d.fillRect(xL, Math.round(amp - h / 2), Math.max(1, xR - xL), Math.round(h));
-            }
-        }
-
-        function clearCanvas() {
-            if (ctx2d && canvas) ctx2d.clearRect(0, 0, canvas.width, canvas.height);
-        }
-
-        function buildPeaks(channelData, numBars) {
-            var len   = channelData.length;
-            var step  = Math.ceil(len / numBars);
-            var peaks = new Float32Array(numBars);
-            for (var i = 0; i < numBars; i++) {
-                var max = 0, start = i * step, end = Math.min(start + step, len);
-                for (var j = start; j < end; j++) {
-                    var v = Math.abs(channelData[j]);
-                    if (v > max) max = v;
-                }
-                peaks[i] = max;
-            }
-            var sorted  = peaks.slice().sort();
-            var refPeak = sorted[Math.floor(sorted.length * 0.95)] || sorted[sorted.length - 1];
-            if (refPeak > 0) {
-                for (var i = 0; i < numBars; i++) peaks[i] = Math.min(1, Math.sqrt(peaks[i] / refPeak));
-            }
-            return peaks;
-        }
-
-        function buildWavePeaks(src, decoded) {
-            var numBars = canvas ? canvas.width : 0;
-            if (!numBars) return;
-            var ch0    = decoded.getChannelData(0);
-            var ch1    = decoded.numberOfChannels > 1 ? decoded.getChannelData(1) : null;
-            var merged = ch1 ? new Float32Array(ch0.length) : ch0;
-            if (ch1) {
-                for (var i = 0; i < ch0.length; i++) merged[i] = Math.max(Math.abs(ch0[i]), Math.abs(ch1[i]));
-            }
-            waveCache[src] = buildPeaks(merged, numBars);
-            if (active && active.dataset.src === src && currentDuration > 0) {
-                drawPeaks(waveCache[src], getElapsed() / currentDuration);
-            }
-        }
-
-        // Fetch, decode to AudioBuffer, cache. Calls cb(buf) when ready; queues if in flight.
-        function ensureBuffer(src, cb) {
-            if (bufferCache[src]) { cb(bufferCache[src]); return; }
-            if (bufferWaiters[src]) { bufferWaiters[src].push(cb); return; }
-            bufferWaiters[src] = [cb];
-            var ac = getAudioCtx();
-            if (!ac) { delete bufferWaiters[src]; return; }
-            fetch(src)
-                .then(function (r) { return r.arrayBuffer(); })
-                .then(function (buf) { return ac.decodeAudioData(buf); })
-                .then(function (decoded) {
-                    bufferCache[src] = decoded;
-                    if (!waveCache[src]) buildWavePeaks(src, decoded);
-                    var w = bufferWaiters[src]; delete bufferWaiters[src];
-                    w.forEach(function (fn) { fn(decoded); });
-                })
-                .catch(function () { delete bufferWaiters[src]; });
-        }
-
-        function syncCanvasSize() {
-            if (!canvas) return;
-            var dpr = window.devicePixelRatio || 1;
-            var w = canvas.offsetWidth, h = canvas.offsetHeight;
-            if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-                canvas.width  = Math.round(w * dpr);
-                canvas.height = Math.round(h * dpr);
-                if (active && bufferCache[active.dataset.src]) {
-                    delete waveCache[active.dataset.src];
-                    buildWavePeaks(active.dataset.src, bufferCache[active.dataset.src]);
-                }
-            }
-        }
-
-        /* ---- track list durations ---- */
-        allTracks.forEach(function (t) {
-            var tmp = new Audio();
-            tmp.preload = 'metadata';
-            tmp.addEventListener('loadedmetadata', function () {
-                t.querySelector('.comp-track-dur').textContent = fmt(tmp.duration);
-            });
-            tmp.src = t.dataset.src;
-        });
-
-        /* ---- playback (Web Audio API) ---- */
-        function syncBtn() {
-            if (playBtn.classList.contains('is-buffering')) return;
-            iconPlay.style.display  = isPlaying ? 'none' : '';
-            iconPause.style.display = isPlaying ? ''     : 'none';
-        }
-
-        function setBuffering(on) {
-            playBtn.classList.toggle('is-buffering', on);
-            iconPlay.style.display  = on ? 'none' : (isPlaying ? 'none' : '');
-            iconPause.style.display = on ? 'none' : (isPlaying ? ''     : 'none');
-        }
-
-        function stopSource() {
-            if (currentSource) {
-                currentSource.onended = null;
-                try { currentSource.stop(); } catch (e) {}
-                currentSource = null;
-            }
-        }
-
-        function doPlay(offset) {
-            var ac  = getAudioCtx();
-            var buf = active && bufferCache[active.dataset.src];
-            if (!buf || !ac) return;
-            stopSource();
-            var node = ac.createBufferSource();
-            node.buffer = buf;
-            node.connect(ac.destination);
-            node.onended = function () {
-                if (currentSource === node) {
-                    isPlaying = false; currentSource = null;
-                    syncBtn();
-                    var i = allTracks.indexOf(active);
-                    if (i >= 0 && i < allTracks.length - 1) load(allTracks[i + 1]);
-                }
-            };
-            if (ac.state === 'suspended') ac.resume().catch(function () {});
-            playStartOffset  = Math.max(0, Math.min(offset, buf.duration - 0.001));
-            playStartCtxTime = ac.currentTime;
-            node.start(0, playStartOffset);
-            currentSource = node;
-            isPlaying     = true;
-            setBuffering(false);
-            syncBtn();
-        }
-
-        function doPause() {
-            if (!isPlaying) return;
-            playStartOffset = getElapsed();
-            stopSource();
-            isPlaying = false;
-            syncBtn();
-        }
-
-        function load(trackEl) {
-            stopSource();
-            isPlaying = false;
-            if (active) active.classList.remove('is-playing');
-            active = trackEl;
-            audioLoaded = true;
-            active.classList.add('is-playing');
-            titleEl.textContent   = trackEl.querySelector('.comp-track-name').textContent;
-            metaEl.textContent    = trackEl.dataset.album || '';
-            playStartOffset = 0; currentDuration = 0;
-            timeTotal.textContent = '0:00 / —:——';
-            syncCanvasSize(); clearCanvas(); setBuffering(true);
-            var src = trackEl.dataset.src;
-            ensureBuffer(src, function (buf) {
-                if (!active || active.dataset.src !== src) return;
-                currentDuration = buf.duration;
-                timeTotal.textContent = '0:00 / ' + fmt(buf.duration);
-                doPlay(0);
-            });
-        }
-
-        allTracks.forEach(function (t) {
-            t.addEventListener('click', function () {
-                if (active === t) {
-                    isPlaying ? doPause() : doPlay(playStartOffset);
-                } else {
-                    load(t);
-                }
-            });
-        });
-
-        playBtn.addEventListener('click', function () {
-            if (!audioLoaded)   { load(active || allTracks[0]); }
-            else if (isPlaying) { doPause(); }
-            else                { doPlay(playStartOffset); }
-        });
-
-        /* ---- animation loop: timecode + waveform ---- */
-        (function tick() {
-            if (active && currentDuration > 0) {
-                var elapsed = Math.min(getElapsed(), currentDuration);
-                timeTotal.textContent = fmt(elapsed) + ' / ' + fmt(currentDuration);
-                if (waveCache[active.dataset.src]) {
-                    drawPeaks(waveCache[active.dataset.src], elapsed / currentDuration);
-                }
-            }
-            requestAnimationFrame(tick);
-        })();
-
-        /* ---- waveform seek + hover ---- */
-        if (canvas) {
-            canvas.style.cursor = 'pointer';
-            canvas.addEventListener('click', function (e) {
-                if (!active || !currentDuration) return;
-                var rect = canvas.getBoundingClientRect();
-                var frac = (e.clientX - rect.left) / rect.width;
-                var target = frac * currentDuration;
-                if (waveCache[active.dataset.src]) drawPeaks(waveCache[active.dataset.src], frac);
-                if (isPlaying) { doPlay(target); }
-                else           { playStartOffset = target; }
-            });
-            canvas.addEventListener('mousemove', function (e) {
-                var rect = canvas.getBoundingClientRect();
-                hoverFrac = (e.clientX - rect.left) / rect.width;
-                if (active && waveCache[active.dataset.src] && currentDuration > 0) {
-                    drawPeaks(waveCache[active.dataset.src], getElapsed() / currentDuration);
-                }
-            });
-            canvas.addEventListener('mouseleave', function () {
-                hoverFrac = null;
-                if (active && waveCache[active.dataset.src] && currentDuration > 0) {
-                    drawPeaks(waveCache[active.dataset.src], getElapsed() / currentDuration);
-                }
-            });
-        }
-
-        /* ---- pre-select first track, pre-decode waveform ---- */
-        (function () {
-            var t = allTracks[0];
-            active = t;
-            t.classList.add('is-playing');
-            titleEl.textContent = t.querySelector('.comp-track-name').textContent;
-            metaEl.textContent  = t.dataset.album || '';
-            var tmpDur = new Audio();
-            tmpDur.preload = 'metadata';
-            tmpDur.addEventListener('loadedmetadata', function () {
-                if (!audioLoaded) timeTotal.textContent = '0:00 / ' + fmt(tmpDur.duration);
-            });
-            tmpDur.src = t.dataset.src;
-            syncCanvasSize();
-            ensureBuffer(t.dataset.src, function () {});
-        })();
-
-        /* ---- canvas resize ---- */
-        window.addEventListener('resize', syncCanvasSize);
-        if (document.readyState === 'complete') {
-            syncCanvasSize();
-        } else {
-            window.addEventListener('load', syncCanvasSize);
-        }
-    })();
-    </script>
-</section>
 
     
     <section id="contact">
@@ -4004,21 +3991,21 @@
 
 
      <!-- jQuery Version 1.11.0 -->
-    <script src="/js/jquery-1.11.0.js?v=20261130b" onerror="this.onerror=null;this.src='js/jquery-1.11.0.js';"></script>
+    <script src="/js/jquery-1.11.0.js?v=20261130c" onerror="this.onerror=null;this.src='js/jquery-1.11.0.js';"></script>
 
     <!-- Bootstrap Core JavaScript -->
-    <script src="/js/bootstrap.min.js?v=20261130b" onerror="this.onerror=null;this.src='js/bootstrap.min.js';"></script>
+    <script src="/js/bootstrap.min.js?v=20261130c" onerror="this.onerror=null;this.src='js/bootstrap.min.js';"></script>
 
     <!-- Plugin JavaScript -->
-    <script src="/js/jquery.easing.min.js?v=20261130b" onerror="this.onerror=null;this.src='js/jquery.easing.min.js';"></script>
-    <script src="/js/classie.js?v=20261130b" onerror="this.onerror=null;this.src='js/classie.js';"></script>
+    <script src="/js/jquery.easing.min.js?v=20261130c" onerror="this.onerror=null;this.src='js/jquery.easing.min.js';"></script>
+    <script src="/js/classie.js?v=20261130c" onerror="this.onerror=null;this.src='js/classie.js';"></script>
 
     <!-- Contact Form JavaScript -->
-    <script src="/js/jqBootstrapValidation.js?v=20261130b" onerror="this.onerror=null;this.src='js/jqBootstrapValidation.js';"></script>
-    <script src="/js/contact_me.js?v=20261130b" onerror="this.onerror=null;this.src='js/contact_me.js';"></script>
+    <script src="/js/jqBootstrapValidation.js?v=20261130c" onerror="this.onerror=null;this.src='js/jqBootstrapValidation.js';"></script>
+    <script src="/js/contact_me.js?v=20261130c" onerror="this.onerror=null;this.src='js/contact_me.js';"></script>
 
     <!-- Custom Theme JavaScript -->
-    <script src="/js/agency.js?v=20261130b" onerror="this.onerror=null;this.src='js/agency.js';"></script>
+    <script src="/js/agency.js?v=20261130c" onerror="this.onerror=null;this.src='js/agency.js';"></script>
 
 
     </body>

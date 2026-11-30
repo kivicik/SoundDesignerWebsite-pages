@@ -166,7 +166,7 @@
     }
 
     function applyPortfolioOrder() {
-        var items = Array.prototype.slice.call(document.querySelectorAll('#portfolio .portfolio-item'));
+        var items = Array.prototype.slice.call(document.querySelectorAll('#games .portfolio-item'));
         if (!items.length) return;
 
         var container = items[0].parentElement;
@@ -508,7 +508,7 @@ if (window.jQuery) {
         // If the page is loaded with a modal hash, normalize to portfolio section.
         if (!/^#portfolioModal/i.test(window.location.hash || '')) return;
         var nav = document.querySelector('.navbar-default');
-        var portfolio = document.querySelector('#portfolio');
+        var portfolio = document.querySelector('#games');
         var offset = nav ? nav.getBoundingClientRect().height : 0;
         if (window.history && window.history.replaceState) {
             window.history.replaceState(

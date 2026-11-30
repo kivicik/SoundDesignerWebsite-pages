@@ -586,32 +586,32 @@ section h3.section-subheading {
     color: var(--clr-text-on-dark);
 }
 
-#portfolio {
+#games {
     background-color: #252525;
 }
 
-#portfolio .section-heading {
+#games .section-heading {
     color: var(--clr-text-on-dark);
     margin-bottom: 50px;
 }
 
-#portfolio .container > .row,
-#portfolio .portfolio-collapse-inner {
+#games .container > .row,
+#games .portfolio-collapse-inner {
     display: flex;
     flex-wrap: wrap;
     margin-left: 0;
     margin-right: 0;
 }
 
-#portfolio .col-md-4,
-#portfolio .col-sm-6,
-#portfolio .col-xs-6 {
+#games .col-md-4,
+#games .col-sm-6,
+#games .col-xs-6 {
     padding-left: 0;
     padding-right: 0;
     float: none;
 }
 
-#portfolio .portfolio-collapse-inner .portfolio-item {
+#games .portfolio-collapse-inner .portfolio-item {
     flex: 0 0 33.333%;
     max-width: 33.333%;
     width: 33.333%;
@@ -621,20 +621,20 @@ section h3.section-subheading {
 }
 
 @media(max-width: 767px) {
-    #portfolio .portfolio-collapse-inner .portfolio-item {
+    #games .portfolio-collapse-inner .portfolio-item {
         flex: 0 0 50%;
         max-width: 50%;
         width: 50%;
     }
 }
 
-#portfolio .portfolio-grid {
+#games .portfolio-grid {
     margin-left: 0;
     margin-right: 0;
 }
 
 
-#portfolio .portfolio-item .portfolio-link {
+#games .portfolio-item .portfolio-link {
     display: block;
     position: relative;
     width: 100%;
@@ -642,7 +642,7 @@ section h3.section-subheading {
     max-width: none;
 }
 
-#portfolio .portfolio-item button.portfolio-link {
+#games .portfolio-item button.portfolio-link {
     padding: 0;
     border: 0;
     background: transparent;
@@ -650,7 +650,7 @@ section h3.section-subheading {
     cursor: pointer;
 }
 
-#portfolio .portfolio-item .portfolio-link .portfolio-hover {
+#games .portfolio-item .portfolio-link .portfolio-hover {
     position: absolute;
     top: 0;
     left: 0;
@@ -664,18 +664,18 @@ section h3.section-subheading {
     justify-content: flex-start;
 }
 
-#portfolio .portfolio-item .portfolio-link:hover .portfolio-hover {
+#games .portfolio-item .portfolio-link:hover .portfolio-hover {
     opacity: 1;
 }
 
-#portfolio .portfolio-item .portfolio-link .portfolio-hover .portfolio-hover-content {
+#games .portfolio-item .portfolio-link .portfolio-hover .portfolio-hover-content {
     width: 100%;
     padding: 16px 18px 0;
     text-align: left;
     color: #fff;
 }
 
-#portfolio .portfolio-item .portfolio-link .portfolio-hover-content .hover-title {
+#games .portfolio-item .portfolio-link .portfolio-hover-content .hover-title {
     font-size: 14px;
     font-weight: 700;
     color: #fff;
@@ -684,11 +684,11 @@ section h3.section-subheading {
     letter-spacing: 0.5px;
 }
 
-#portfolio .portfolio-item .portfolio-link .portfolio-hover-content .hover-meta {
+#games .portfolio-item .portfolio-link .portfolio-hover-content .hover-meta {
     border-top: 1px dashed rgba(255,255,255,.2);
 }
 
-#portfolio .portfolio-item .portfolio-link .portfolio-hover-content .hover-row {
+#games .portfolio-item .portfolio-link .portfolio-hover-content .hover-row {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -698,19 +698,19 @@ section h3.section-subheading {
     gap: 8px;
 }
 
-#portfolio .portfolio-item .portfolio-link .portfolio-hover-content .hover-label {
+#games .portfolio-item .portfolio-link .portfolio-hover-content .hover-label {
     color: rgba(255,255,255,.55);
     font-weight: 600;
     white-space: nowrap;
     flex-shrink: 0;
 }
 
-#portfolio .portfolio-item .portfolio-link .portfolio-hover-content .hover-value {
+#games .portfolio-item .portfolio-link .portfolio-hover-content .hover-value {
     color: #fff;
     text-align: right;
 }
 
-#portfolio .section-subheading {
+#games .section-subheading {
     margin-bottom: 58px;
     font-size: 14px;
     font-style: normal;
@@ -718,7 +718,7 @@ section h3.section-subheading {
     color: #666;
 }
 
-#portfolio .portfolio-item .portfolio-caption {
+#games .portfolio-item .portfolio-caption {
     margin: 0 auto;
     padding: 25px;
     max-width: 400px;
@@ -726,24 +726,24 @@ section h3.section-subheading {
     background-color: #fff;
 }
 
-#portfolio .portfolio-item .portfolio-caption h4 {
+#games .portfolio-item .portfolio-caption h4 {
     margin: 0;
     text-transform: none;
 }
 
-#portfolio .portfolio-item .portfolio-caption p {
+#games .portfolio-item .portfolio-caption p {
     margin: 0;
     font-family: "Droid Serif", "Helvetica Neue", Helvetica,Arial,sans-serif;
     font-size: 16px;
     font-style: italic;
 }
 
-#portfolio * {
+#games * {
     z-index: 2;
 }
 
 @media(min-width:767px) {
-    #portfolio .portfolio-item {
+    #games .portfolio-item {
         margin: 0;
         border: 3px solid #252525;
     }
@@ -975,7 +975,7 @@ section h3.section-subheading {
     padding-top: 72px;
 }
 
-#about {
+#portfolio {
     background: #141414;
     color: inherit;
 }
@@ -1084,7 +1084,7 @@ aside.clients img {
 }
 
 section#contact {
-    background: #252525;
+    background: #141414;
     color: var(--clr-text-on-dark);
 }
 
@@ -1896,13 +1896,13 @@ ul.social-buttons li a:active {
     background: #252525;
 }
 
-#portfolio ::-moz-selection,
+#games ::-moz-selection,
 #contact ::-moz-selection {
     text-shadow: none;
     background: #141414;
 }
 
-#portfolio ::selection,
+#games ::selection,
 #contact ::selection {
     text-shadow: none;
     background: #141414;
@@ -1926,16 +1926,15 @@ html {
 }
 
 /* Keep all portfolio thumbnails in a consistent frame */
-#portfolio .portfolio-item .portfolio-link {
+#games .portfolio-item .portfolio-link {
     overflow: hidden;
 }
 
-#about .showreel-embed {
-    max-width: 1020px;
-    margin: 0 auto;
+#portfolio .showreel-embed {
+    margin: 0;
 }
 
-#portfolio .portfolio-item .portfolio-link img {
+#games .portfolio-item .portfolio-link img {
     display: block;
     width: 100%;
     filter: brightness(1);
@@ -1947,70 +1946,70 @@ html {
     will-change: transform;
 }
 
-#portfolio .portfolio-item .portfolio-link:hover img,
-#portfolio .portfolio-item .portfolio-link:focus img {
+#games .portfolio-item .portfolio-link:hover img,
+#games .portfolio-item .portfolio-link:focus img {
     transform: scale(1);
 }
 
 /* Nudge this thumbnail left so the right-side logo is fully visible */
-#portfolio .portfolio-item .portfolio-link img[src*="garden-design.jpg"] {
+#games .portfolio-item .portfolio-link img[src*="garden-design.jpg"] {
     object-position: 93% center;
 }
 
-#portfolio .portfolio-item .portfolio-link img[src*="christmas-design.jpg"] {
+#games .portfolio-item .portfolio-link img[src*="christmas-design.jpg"] {
     object-position: 90% center;
 }
 
-#portfolio .portfolio-item .portfolio-link img[src*="beatpunk."] {
+#games .portfolio-item .portfolio-link img[src*="beatpunk."] {
     object-position: 22% center;
 }
 
-#portfolio .portfolio-item .portfolio-link img[src*="triple-farm.jpg"] {
+#games .portfolio-item .portfolio-link img[src*="triple-farm.jpg"] {
     object-position: 50% center;
 }
 
-#portfolio .portfolio-item .portfolio-link img[src*="royaldecor.jpg"] {
+#games .portfolio-item .portfolio-link img[src*="royaldecor.jpg"] {
     object-position: 50% center;
 }
 
-#portfolio .portfolio-item .portfolio-link img[src*="match3d-box.jpg"] {
+#games .portfolio-item .portfolio-link img[src*="match3d-box.jpg"] {
     object-position: 48% center;
 }
 
-#portfolio .portfolio-item .portfolio-link img[src*="match-land.jpg"] {
+#games .portfolio-item .portfolio-link img[src*="match-land.jpg"] {
     object-position: 50% center;
 }
 
-#portfolio .portfolio-item .portfolio-link img[src*="match-3d-mania.jpg"] {
+#games .portfolio-item .portfolio-link img[src*="match-3d-mania.jpg"] {
     object-position: 52% center;
 }
 
-#portfolio .portfolio-item .portfolio-link img[src*="christmas-3d.jpg"] {
+#games .portfolio-item .portfolio-link img[src*="christmas-3d.jpg"] {
     object-position: 50% center;
 }
 
-#portfolio .portfolio-item .portfolio-link img[src*="xxm8un.jpg"] {
+#games .portfolio-item .portfolio-link img[src*="xxm8un.jpg"] {
     object-position: 50% center;
 }
 
-#portfolio .portfolio-item .portfolio-link img[src*="zenmaster.png"],
-#portfolio .portfolio-item .portfolio-link img[src*="zenmaster.jpg"] {
+#games .portfolio-item .portfolio-link img[src*="zenmaster.png"],
+#games .portfolio-item .portfolio-link img[src*="zenmaster.jpg"] {
     object-position: center bottom;
 }
 
-#portfolio .portfolio-item .portfolio-link img[src*="Reincarnation.jpg"],
-#portfolio .portfolio-item .portfolio-link img[src*="reincarnation.jpg"] {
+#games .portfolio-item .portfolio-link img[src*="Reincarnation.jpg"],
+#games .portfolio-item .portfolio-link img[src*="reincarnation.jpg"] {
     object-position: 38% center;
 }
 
-#portfolio .portfolio-item .portfolio-caption-link {
+#games .portfolio-item .portfolio-caption-link {
     display: block;
     color: inherit;
     text-decoration: none;
 }
 
-#portfolio .portfolio-item .portfolio-caption-link:hover,
-#portfolio .portfolio-item .portfolio-caption-link:focus {
+#games .portfolio-item .portfolio-caption-link:hover,
+#games .portfolio-item .portfolio-caption-link:focus {
     color: inherit;
     text-decoration: none;
 }
@@ -2355,14 +2354,6 @@ html {
    Composition Portfolio  (#composition-portfolio)
    All selectors prefixed .comp- for easy relocation.
    ========================================================== */
-#composition-portfolio {
-    background: #181818;
-}
-
-#composition-portfolio .section-heading {
-    color: var(--clr-text-on-dark);
-    margin-bottom: 48px;
-}
 
 /* --- Unified container --- */
 .comp-container {
@@ -2596,6 +2587,117 @@ html {
     }
     .comp-track {
         padding: 10px 16px 10px 12px;
+    }
+}
+
+/* ==========================================================
+   Portfolio section: showreel + music player side by side
+   ========================================================== */
+#portfolio .section-heading {
+    margin-bottom: 40px;
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+}
+
+.work-label {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--clr-text-muted-dark);
+}
+
+.work-music {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.work-music .comp-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Controls: title + time on one line, waveform full width below */
+.work-music .comp-controls-row {
+    flex-wrap: wrap;
+    row-gap: 12px;
+    padding-bottom: 16px;
+}
+
+.work-music .comp-controls-left {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.work-music .comp-player-text {
+    flex: 1 1 auto;
+    width: auto;
+}
+
+.work-music .comp-time-dur {
+    flex: 0 0 auto;
+}
+
+.work-music .comp-waveform-wrap {
+    order: 3;
+    flex: 1 0 100%;
+    height: 48px;
+}
+
+/* Track list scrolls inside the card */
+.work-music .comp-tracklist {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 360px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.22) transparent;
+}
+
+.work-music .comp-tracklist::-webkit-scrollbar {
+    width: 6px;
+}
+
+.work-music .comp-tracklist::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.22);
+    border-radius: 3px;
+}
+
+.work-music .comp-tracks-flat {
+    padding-top: 0;
+}
+
+/* Long project names get an ellipsis instead of overflowing */
+.work-music .comp-track-project {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (min-width: 992px) {
+    .work-grid {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    /* The music column takes no intrinsic height, so the row is as tall as
+       the showreel and the playlist fills (and scrolls within) that height. */
+    .work-music {
+        contain: size;
+    }
+
+    .work-music .comp-tracklist {
+        max-height: none;
     }
 }
 
