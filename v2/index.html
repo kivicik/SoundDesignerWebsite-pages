@@ -35,7 +35,7 @@
 
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/css/font-awesome/css/font-awesome.min.css">
-    <link rel="stylesheet" href="/css/v2.css?v=20261130d">
+    <link rel="stylesheet" href="/css/v2.css?v=20261130e">
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body class="v2">
@@ -413,7 +413,7 @@
                 </div>
                 <!-- Music player: rendered inside the Portfolio section, next to the showreel -->
 <div id="composition-portfolio" class="work-music">
-                <h3 class="work-label">Music <span class="work-label-meta" id="compTrackCount"></span></h3>
+                <h3 class="work-label">Music</h3>
 
                 <!-- Unified player + tracklist card -->
                 <div class="comp-container">
@@ -839,22 +839,6 @@
             ensureBuffer(t.dataset.src, function () {});
         })();
 
-        /* ---- track count + "more below" fade on the scrolling list ---- */
-        (function () {
-            var countEl = document.getElementById('compTrackCount');
-            if (countEl) countEl.textContent = allTracks.length + ' tracks';
-            var list = tracklistEl.closest('.comp-tracklist');
-            if (!list) return;
-            function syncFade() {
-                var atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 2;
-                list.classList.toggle('is-at-end', atEnd);
-            }
-            list.addEventListener('scroll', syncFade, { passive: true });
-            window.addEventListener('resize', syncFade);
-            window.addEventListener('load', syncFade);
-            syncFade();
-        })();
-
         /* ---- canvas resize ---- */
         window.addEventListener('resize', syncCanvasSize);
         if (document.readyState === 'complete') {
@@ -1182,6 +1166,6 @@
         </div>
     </footer>
 
-    <script src="/js/v2.js?v=20261130d"></script>
+    <script src="/js/v2.js?v=20261130e"></script>
 </body>
 </html>

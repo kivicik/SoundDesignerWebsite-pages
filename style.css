@@ -2618,13 +2618,6 @@ html {
     min-width: 0;
 }
 
-.work-label-meta {
-    margin-left: 8px;
-    font-weight: 400;
-    letter-spacing: 1px;
-    color: rgba(255,255,255,0.32);
-}
-
 .work-music .comp-container {
     display: flex;
     flex-direction: column;
@@ -2669,12 +2662,9 @@ html {
     height: 36px;
 }
 
-/* Track list scrolls inside the card. The bottom edge fades out while
-   there is more to scroll, so the cut-off rows read as "keeps going". */
+/* Track list scrolls inside the card */
 .work-music .comp-tracklist {
     margin: 0 -20px;
-    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 80px), transparent);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 80px), transparent);
     flex: 1 1 auto;
     min-height: 0;
     max-height: 360px;
@@ -2682,11 +2672,6 @@ html {
     overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: rgba(255,255,255,0.22) transparent;
-}
-
-.work-music .comp-tracklist.is-at-end {
-    -webkit-mask-image: none;
-    mask-image: none;
 }
 
 .work-music .comp-tracklist::-webkit-scrollbar {

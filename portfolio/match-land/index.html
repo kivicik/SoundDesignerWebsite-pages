@@ -80,12 +80,12 @@
 
 
     <!-- Custom CSS & Bootstrap Core CSS - Uses Bootswatch Flatly Theme: http://bootswatch.com/flatly/ -->
-    <link rel="stylesheet" href="/style.css?v=20261130d" onerror="this.onerror=null;this.href='style.css';">
+    <link rel="stylesheet" href="/style.css?v=20261130e" onerror="this.onerror=null;this.href='style.css';">
 
     
 
     <!-- Custom Fonts -->
-    <link rel="stylesheet" href="/css/font-awesome/css/font-awesome.min.css?v=20261130d" onerror="this.onerror=null;this.href='css/font-awesome/css/font-awesome.min.css';">
+    <link rel="stylesheet" href="/css/font-awesome/css/font-awesome.min.css?v=20261130e" onerror="this.onerror=null;this.href='css/font-awesome/css/font-awesome.min.css';">
     <script>
         (function () {
             if (window.location.protocol !== 'file:') return;
@@ -217,7 +217,7 @@
                 </div>
                 <!-- Music player: rendered inside the Portfolio section, next to the showreel -->
 <div id="composition-portfolio" class="work-music">
-                <h3 class="work-label">Music <span class="work-label-meta" id="compTrackCount"></span></h3>
+                <h3 class="work-label">Music</h3>
 
                 <!-- Unified player + tracklist card -->
                 <div class="comp-container">
@@ -641,22 +641,6 @@
             tmpDur.src = t.dataset.src;
             syncCanvasSize();
             ensureBuffer(t.dataset.src, function () {});
-        })();
-
-        /* ---- track count + "more below" fade on the scrolling list ---- */
-        (function () {
-            var countEl = document.getElementById('compTrackCount');
-            if (countEl) countEl.textContent = allTracks.length + ' tracks';
-            var list = tracklistEl.closest('.comp-tracklist');
-            if (!list) return;
-            function syncFade() {
-                var atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 2;
-                list.classList.toggle('is-at-end', atEnd);
-            }
-            list.addEventListener('scroll', syncFade, { passive: true });
-            window.addEventListener('resize', syncFade);
-            window.addEventListener('load', syncFade);
-            syncFade();
         })();
 
         /* ---- canvas resize ---- */
@@ -4008,21 +3992,21 @@
 
 
      <!-- jQuery Version 1.11.0 -->
-    <script src="/js/jquery-1.11.0.js?v=20261130d" onerror="this.onerror=null;this.src='js/jquery-1.11.0.js';"></script>
+    <script src="/js/jquery-1.11.0.js?v=20261130e" onerror="this.onerror=null;this.src='js/jquery-1.11.0.js';"></script>
 
     <!-- Bootstrap Core JavaScript -->
-    <script src="/js/bootstrap.min.js?v=20261130d" onerror="this.onerror=null;this.src='js/bootstrap.min.js';"></script>
+    <script src="/js/bootstrap.min.js?v=20261130e" onerror="this.onerror=null;this.src='js/bootstrap.min.js';"></script>
 
     <!-- Plugin JavaScript -->
-    <script src="/js/jquery.easing.min.js?v=20261130d" onerror="this.onerror=null;this.src='js/jquery.easing.min.js';"></script>
-    <script src="/js/classie.js?v=20261130d" onerror="this.onerror=null;this.src='js/classie.js';"></script>
+    <script src="/js/jquery.easing.min.js?v=20261130e" onerror="this.onerror=null;this.src='js/jquery.easing.min.js';"></script>
+    <script src="/js/classie.js?v=20261130e" onerror="this.onerror=null;this.src='js/classie.js';"></script>
 
     <!-- Contact Form JavaScript -->
-    <script src="/js/jqBootstrapValidation.js?v=20261130d" onerror="this.onerror=null;this.src='js/jqBootstrapValidation.js';"></script>
-    <script src="/js/contact_me.js?v=20261130d" onerror="this.onerror=null;this.src='js/contact_me.js';"></script>
+    <script src="/js/jqBootstrapValidation.js?v=20261130e" onerror="this.onerror=null;this.src='js/jqBootstrapValidation.js';"></script>
+    <script src="/js/contact_me.js?v=20261130e" onerror="this.onerror=null;this.src='js/contact_me.js';"></script>
 
     <!-- Custom Theme JavaScript -->
-    <script src="/js/agency.js?v=20261130d" onerror="this.onerror=null;this.src='js/agency.js';"></script>
+    <script src="/js/agency.js?v=20261130e" onerror="this.onerror=null;this.src='js/agency.js';"></script>
 
 
     </body>
